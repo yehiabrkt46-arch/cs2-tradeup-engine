@@ -1,5 +1,7 @@
 # CS2 Trade-Up Engine
 
+![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Python](https://img.shields.io/badge/python-3.x-blue) ![Tests](https://img.shields.io/badge/tests-344%20passing-brightgreen) ![Live](https://img.shields.io/badge/live%20at-csalpha.net-orange)
+
 A deterministic quantitative engine that finds profitable CS2 (Counter-Strike 2) skin trade-up contracts. It enumerates the search space exhaustively, prices every possible outcome from live market data, and rejects any board it can't defend against a real, buyable order book.
 
 > Note: this repo documents the system's architecture, math, and research history, and ships representative sample output. The production implementation (live database, discovery loop, market data pipeline) is closed source, it powers a commercial trade-up finder and developer API at [csalpha.net](https://csalpha.net). Code snippets in this repo are illustrative excerpts, not the full source. For the multi market data collection infrastructure behind the CSAlpha platform (Cloudflare bypass, proxy pool, per market auth), see [CS2 Market Scrapers](https://github.com/yehiabrkt46-arch/CS2-Market-Scrapers).
