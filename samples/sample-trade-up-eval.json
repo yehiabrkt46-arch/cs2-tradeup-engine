@@ -1,0 +1,51 @@
+{
+  "_note": "Illustrative worked example showing every intermediate number in a gun trade-up evaluation. Skin names/prices are representative, not a live listing snapshot.",
+  "type": "restricted_classified",
+  "inputs": [
+    { "skin_name": "MP9 | Hypnotic", "collection_name": "The Chroma 3 Collection", "condition": "Field-Tested", "float_value": 0.21, "price_cents": 210 },
+    "... 9 more inputs, same collection, same rarity tier (Restricted) ..."
+  ],
+  "total_cost_cents": 2050,
+  "_cost_note": "sum of effective_buy_cost() per input; buyer fee is 0% by default (see MATH.md section 4)",
+
+  "outcome_probabilities": [
+    { "skin_name": "M4A1-S | Hyper Beast", "probability": 0.5, "predicted_float": 0.19, "predicted_condition": "Field-Tested", "estimated_price_cents": 3400 },
+    { "skin_name": "M4A1-S | Guardian",    "probability": 0.5, "predicted_float": 0.19, "predicted_condition": "Field-Tested", "estimated_price_cents": 1100 }
+  ],
+  "_probability_note": "P(outcome) = n_c/N * 1/k_c -- see MATH.md section 2. Both outcomes here are from the single input collection, split evenly.",
+
+  "expected_value_cents": 2250,
+  "_ev_note": "0.5*3400 + 0.5*1100 = 2250",
+
+  "profit_cents": 200,
+  "roi_percentage": 9.76,
+  "chance_to_profit": 0.5,
+  "_chance_note": "only the Hyper Beast outcome (3400) exceeds total_cost_cents (2050); Guardian (1100) does not",
+
+  "best_case_cents": 1350,
+  "worst_case_cents": -950,
+  "_case_note": "best_case = max(outcome values) - cost = 3400-2050; worst_case = min(outcome values) - cost = 1100-2050",
+
+  "accept_gate": {
+    "total_priced_probability": 1.0,
+    "threshold": 0.95,
+    "passed": true
+  },
+
+  "depth_walk": {
+    "_note": "engine.npv_live.decay_one walked over the (illustrative) live book",
+    "contract_1_profit_cents": 200,
+    "contract_2_profit_cents": 140,
+    "contract_3_profit_cents": 0,
+    "_stopped": "contract 3 was non-profitable at the next-cheapest available inputs -- decay stops",
+    "npv_cents": 340,
+    "max_craftable": 2,
+    "depth_multiplier_applied": 3,
+    "npv_cents_after_market_proxy": 1020,
+    "max_craftable_after_market_proxy": 6,
+    "_proxy_note": "see MATH.md section 6 -- this multiplies the RESULT of the real-book decay, never the book itself"
+  },
+
+  "irr_score": 13.8,
+  "_irr_note": "roi_percentage * sqrt(max_craftable_after_market_proxy) = 9.76 * sqrt(6) -- a ranking heuristic, NOT a financial internal rate of return. See MATH.md section 6."
+}
