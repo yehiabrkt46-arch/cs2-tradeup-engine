@@ -174,7 +174,15 @@ def decay_one(recipe, book, outcomes, value_lookup, evaluate):
 
 The depth walk above runs against this engine's own verified CSFloat order book. Real liquidity for a given trade-up is not limited to a single marketplace, and the founder has built separate infrastructure (see [CS2 Market Scrapers](https://github.com/yehiabrkt46-arch/CS2-Market-Scrapers)) that collects order book data across additional markets.
 
-> FOUNDER TODO: describe here, precisely and in your own words, how additional marketplace depth is currently incorporated into this engine's depth walk (if at all), or what the intended integration path is. Leave this accurate to the code as it stands rather than aspirational.
+> Template, fill in with your own accurate description before treating this section as final. Replace every bracketed line, keep only what is true of the code as it stands.
+>
+> Which markets currently feed this engine's own listings and depth walk: [ ... ]
+>
+> How depth from each of those markets is combined into `npv_cents` and `max_craftable`: [ ... ]
+>
+> Any assumption, proxy, or multiplier still standing in for a market that isn't fully wired in yet, and why: [ ... ]
+>
+> Example of the shape this could take once filled in: "The discovery engine reads order book depth from CSFloat directly and from the Buff163 and Skinport feeds built in CS2 Market Scrapers via [name the actual ingestion path]. Depth from each market is [merged into one book / walked independently and summed / other], and the only remaining proxy is [describe it precisely, or state there is none]." Do not ship the example wording itself, it is here to show the level of precision expected, not to be copied.
 
 **"IRR" here is a heuristic composite score, not an internal rate of return.** There is no cash flow timing model, no solver, no root finding. The actual formula: `irr_score = roi_percentage * sqrt(max_craftable)`. It's a ranking heuristic that rewards boards that are both high margin and deep (craftable many times) more than either alone, the square root deliberately dampens depth's contribution so a thin 500% ROI board can still outrank a very deep 2% ROI board. It is generated at the database layer as a plain computed column, not solved for.
 
