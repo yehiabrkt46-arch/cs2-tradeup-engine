@@ -99,6 +99,10 @@ Full derivations, formulas, and code excerpts: [docs/MATH.md](docs/MATH.md). Cov
 
 The market data behind CSAlpha (and the depth data referenced in this engine) is collected by a separate multi market scraping system: Cloudflare and JWT bypass, a rotating dedicated ISP proxy pool, and per market anti-bot handling across four independently defended marketplaces. See [CS2 Market Scrapers](https://github.com/yehiabrkt46-arch/CS2-Market-Scrapers) for that infrastructure in depth.
 
+## Cross-market signal: CSFloat vs Buff163
+
+The developer API also tracks Buff163 (China) alongside CSFloat. Buff163 is the largest CS2 market by volume, and it is also the documented staging ground for coordinated pump-and-dump activity: Chinese trading groups have been reported probing order book depth on limited-supply knives and gloves, then mass-buying to push price up before dumping, with the move known to spill over into Western pricing afterward. Tracking both series side by side surfaces that divergence early. It does not (yet) auto-flag a pump algorithmically, that is the natural next iteration.
+
 ## Tech stack
 
 Python 3.11+, PostgreSQL, pytest (property and unit tests), pure function core (no I/O in the pricing/search math, every module here is independently unit testable).
